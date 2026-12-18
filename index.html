@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prashant Thapa | CET138 ePortfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#nav" data-bs-offset="90" tabindex="0">
+<div id="progress"></div>
+
+<nav class="navbar navbar-expand-md sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#top">Prashant Thapa</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Open menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto" id="nav">
+        <li class="nav-item"><a class="nav-link" href="#fullstack">1. Full stack</a></li>
+        <li class="nav-item"><a class="nav-link" href="#html">2. HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="#css">3. CSS</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bootstrap">4. Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link" href="#js">5. JavaScript</a></li>
+        <li class="nav-item ms-md-2"><button id="themeBtn" class="theme-btn" aria-label="Switch dark or light mode">Dark</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container">
+    <p class="hero-kicker">CET138 Full Stack Development, Assignment 1</p>
+    <h1>Prashant Thapa</h1>
+    <p class="hero-type"><span id="typing"></span></p>
+    <p class="hero-text">This is my ePortfolio for a junior full stack developer role. It has five sections. Each one has a working example you can use on the page, and a short note on how the example works.</p>
+    <div class="hero-links">
+      <a href="#fullstack">Send a request through the stack</a>
+      <a href="#html">Edit live HTML</a>
+      <a href="#css">Play with Flexbox and Grid</a>
+      <a href="#bootstrap">Change the Bootstrap grid</a>
+      <a href="#js">Use the expense tracker</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- 1. FULL STACK -->
+<section id="fullstack">
+  <h2>1. What is full stack development?</h2>
+  <p class="lead-text">Full stack development means building both sides of a web application: the front end that the user sees, and the back end that processes and stores the data. A full stack developer can work on every layer and knows how the layers talk to each other.</p>
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <dl class="layers">
+        <dt>Front end (client)</dt>
+        <dd>Runs in the browser. Built with HTML, CSS, Bootstrap and JavaScript. It shows pages and reacts to clicks.</dd>
+        <dt>Back end (server)</dt>
+        <dd>Receives requests, checks the data, applies the rules and sends a reply. Common choices are Node.js, PHP and Python.</dd>
+        <dt>Database</dt>
+        <dd>Stores data permanently, for example in MySQL, PostgreSQL or MongoDB.</dd>
+        <dt>How they connect</dt>
+        <dd>The browser sends an HTTP request. The server answers with a status code and usually JSON.</dd>
+      </dl>
+    </div>
+    <div class="col-lg-7">
+      <div class="panel">
+        <h3>Try it: follow one request</h3>
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <select id="fsSkill" class="form-select form-select-sm w-auto" aria-label="Filter by skill">
+            <option value="">All projects</option><option>HTML</option><option>CSS</option><option>Bootstrap</option><option>JavaScript</option>
+          </select>
+          <button id="fsGet" class="btn btn-sm btn-ink">Send GET /api/projects</button>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <input id="fsMsg" class="form-control form-control-sm w-auto flex-grow-1" placeholder="Type a message (try leaving it empty)" aria-label="Message">
+          <button id="fsPost" class="btn btn-sm btn-outline-ink">Send POST /api/messages</button>
+        </div>
+        <div class="tiers" aria-hidden="true"><span id="t-browser">Browser</span><span id="t-server">Server</span><span id="t-db">Database</span></div>
+        <pre id="fsLog" class="code" aria-live="polite">Press a button to see each step.</pre>
+        <ul id="fsResult" class="result-list"></ul>
+      </div>
+    </div>
+  </div>
+  <p class="how"><strong>How it works:</strong> The server and database here are JavaScript functions inside this page, so every step is visible. In a real app they run on another machine and the browser calls them with <code>fetch()</code>. The server checks the input first (the empty message returns status 400), then runs a query with a <code>?</code> placeholder instead of joining text into the SQL. This stops SQL injection.</p>
+</section>
+
+<!-- 2. HTML -->
+<section id="html">
+  <h2>2. HTML</h2>
+  <p class="lead-text">HTML gives a page its structure and meaning. I use semantic tags so that browsers, search engines and screen readers understand each part of the page.</p>
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <ul class="points">
+        <li><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code> describe the layout.</li>
+        <li>Headings go in order: one <code>&lt;h1&gt;</code>, then <code>&lt;h2&gt;</code>, and so on.</li>
+        <li>Every form field has a <code>&lt;label&gt;</code>. Attributes such as <code>required</code>, <code>type="email"</code> and <code>minlength</code> give free validation.</li>
+        <li>Images need <code>alt</code> text. Links need clear text.</li>
+        <li>Lists, tables and <code>&lt;details&gt;</code> are used for the right kind of content.</li>
+      </ul>
+    </div>
+    <div class="col-lg-7">
+      <div class="panel">
+        <h3>Try it: sign-up form with live validation</h3>
+        <form id="hForm" novalidate>
+          <div class="fld"><label for="hName">Full name</label><input id="hName" class="form-control form-control-sm" required minlength="2" autocomplete="off"><div class="fb"></div></div>
+          <div class="fld"><label for="hEmail">Email</label><input id="hEmail" type="email" class="form-control form-control-sm" required autocomplete="off"><div class="fb"></div></div>
+          <div class="fld"><label for="hRole">Role you want</label>
+            <select id="hRole" class="form-select form-select-sm" required><option value="">Choose a role</option><option>Front-end developer</option><option>Back-end developer</option><option>Full stack developer</option></select><div class="fb"></div></div>
+          <div class="fld"><label for="hPass">Password</label><input id="hPass" type="password" class="form-control form-control-sm" required minlength="8" pattern=".*[0-9].*" title="Include at least one number." autocomplete="new-password"><div class="meter"><i id="hMeter"></i></div><div class="fb"></div></div>
+          <div class="fld form-check"><input id="hAgree" type="checkbox" class="form-check-input" required><label for="hAgree" class="form-check-label small">I accept the terms</label><div class="fb"></div></div>
+          <button class="btn btn-sm btn-ink">Create account</button>
+        </form>
+        <div id="hDone" class="success" role="status"></div>
+      </div>
+      <div class="panel mt-3">
+        <h3>Try it: click a part of the page</h3>
+        <div class="pagemap">
+          <button data-tag="header">&lt;header&gt;</button><button data-tag="nav">&lt;nav&gt;</button><button data-tag="main">&lt;main&gt;</button><button data-tag="aside">&lt;aside&gt;</button><button data-tag="footer">&lt;footer&gt;</button>
+        </div>
+        <pre id="mapCode" class="code">Click a region to see its tag.</pre>
+      </div>
+    </div>
+  </div>
+  <p class="how"><strong>How it works:</strong> The form uses HTML attributes (<code>required</code>, <code>type="email"</code>, <code>minlength</code>, <code>pattern</code>) and the browser's Constraint Validation API. JavaScript reads <code>input.validity</code> on every key press and shows a message. Nothing is sent anywhere. The page map shows the semantic tags for each area, so a screen reader can jump straight to <code>&lt;main&gt;</code> or <code>&lt;nav&gt;</code>.</p>
+</section>
+
+<!-- 3. CSS -->
+<section id="css">
+  <h2>3. CSS</h2>
+  <p class="lead-text">CSS controls how HTML looks: colours, spacing, layout and movement. I write my own styles for this site in <code>css/style.css</code>.</p>
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <ul class="points">
+        <li><strong>Selectors and specificity:</strong> an id beats a class, and a class beats a tag.</li>
+        <li><strong>Box model:</strong> content, padding, border and margin.</li>
+        <li><strong>Flexbox</strong> lays items in one direction. <strong>Grid</strong> lays them in rows and columns.</li>
+        <li><strong>Variables:</strong> this site keeps its colours in <code>:root</code> as <code>--ink</code>, <code>--blue</code> and <code>--red</code>.</li>
+        <li><strong>Media queries</strong> make the layout fit small screens.</li>
+        <li><strong>Transitions and keyframes</strong> add movement.</li>
+      </ul>
+    </div>
+    <div class="col-lg-7">
+      <div class="panel">
+        <h3>Try it: Flexbox and Grid lab</h3>
+        <div class="controls">
+          <label>display <select id="cDisplay" class="form-select form-select-sm"><option>flex</option><option>grid</option></select></label>
+          <label>justify-content <select id="cJustify" class="form-select form-select-sm"><option>flex-start</option><option>center</option><option>space-between</option><option>space-around</option></select></label>
+          <label>align-items <select id="cAlign" class="form-select form-select-sm"><option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option></select></label>
+          <label>gap: <span id="cGapVal">12</span>px <input id="cGap" type="range" min="0" max="40" value="12" class="form-range"></label>
+        </div>
+        <div id="cBox" class="lab-box"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <pre id="cCode" class="code"></pre>
+        <div class="d-flex align-items-center gap-3">
+          <div id="cPulse" class="pulse">Hover me</div>
+          <label class="small"><input type="checkbox" id="cAnim" checked> keyframe animation</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="how"><strong>How it works:</strong> Each control changes one CSS property on the box with JavaScript (for example <code>box.style.gap</code>), and the code panel shows the same rules. The "Hover me" box uses a <code>:hover</code> transition for the lift and a <code>@keyframes</code> rule for the pulse. The animation is switched off for people who set "reduce motion" on their device.</p>
+</section>
+
+<!-- 4. BOOTSTRAP -->
+<section id="bootstrap">
+  <h2>4. Bootstrap framework</h2>
+  <p class="lead-text">Bootstrap is a CSS and JavaScript framework with ready-made layout and components. It is mobile first, so the page starts in one column on a phone and grows on bigger screens. This whole page uses Bootstrap's grid, navbar and utility classes.</p>
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <ul class="points">
+        <li><strong>Grid:</strong> 12 columns with breakpoints <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>.</li>
+        <li><strong>Utilities:</strong> <code>p-3</code>, <code>d-flex</code>, <code>gap-2</code>, <code>text-center</code> save writing CSS.</li>
+        <li><strong>Components:</strong> navbar, cards, modal, accordion, alerts.</li>
+        <li><strong>JavaScript:</strong> the bundle runs the modal, the accordion and the menu button on this page.</li>
+      </ul>
+    </div>
+    <div class="col-lg-7">
+      <div class="panel">
+        <h3>Try it: responsive grid and components</h3>
+        <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Cards per row">
+          <button class="btn btn-outline-ink bs-cols" data-n="1">1 per row</button>
+          <button class="btn btn-ink bs-cols" data-n="2">2 per row</button>
+          <button class="btn btn-outline-ink bs-cols" data-n="3">3 per row</button>
+          <button class="btn btn-outline-ink bs-cols" data-n="4">4 per row</button>
+        </div>
+        <div id="bsRow" class="row g-2 row-cols-1 row-cols-md-2"></div>
+        <pre id="bsCode" class="code"></pre>
+        <button class="btn btn-sm btn-red" data-bs-toggle="modal" data-bs-target="#bsModal">Open modal</button>
+        <div class="accordion accordion-flush mt-3" id="bsAcc">
+          <div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a1">Why use a framework?</button></h4>
+            <div id="a1" class="accordion-collapse collapse" data-bs-parent="#bsAcc"><div class="accordion-body">It saves time and keeps the design consistent and responsive.</div></div></div>
+          <div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a2">What does mobile first mean?</button></h4>
+            <div id="a2" class="accordion-collapse collapse" data-bs-parent="#bsAcc"><div class="accordion-body">Styles are written for small screens first. Classes like <code>col-md-6</code> only apply from that width up.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="how"><strong>How it works:</strong> The buttons swap the class on the row (<code>row-cols-md-2</code> to <code>row-cols-md-3</code> and so on). Make the window narrower than 768px and every card goes back to one column. The modal and accordion need no JavaScript from me: the <code>data-bs-toggle</code> attributes are read by Bootstrap's script.</p>
+</section>
+
+<!-- 5. JAVASCRIPT -->
+<section id="js">
+  <h2>5. JavaScript</h2>
+  <p class="lead-text">JavaScript makes the page respond to the user. It reads and changes the DOM, listens for events and keeps data in variables and arrays.</p>
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <ul class="points">
+        <li><strong>Events:</strong> <code>addEventListener</code> for submit, click and change.</li>
+        <li><strong>DOM:</strong> <code>createElement</code> and <code>textContent</code> build the list safely.</li>
+        <li><strong>Arrays:</strong> <code>filter</code> picks items and <code>reduce</code> adds the total.</li>
+        <li><strong>Storage:</strong> <code>JSON.stringify</code> and <code>localStorage</code> keep data after a refresh.</li>
+        <li><strong>Checks:</strong> the code rejects an empty name and an amount that is not above zero.</li>
+      </ul>
+    </div>
+    <div class="col-lg-7">
+      <div class="panel">
+        <h3>Try it: expense tracker</h3>
+        <form id="exForm" class="row g-2 mb-2">
+          <div class="col-5"><input id="exName" class="form-control form-control-sm" placeholder="Item" aria-label="Item"></div>
+          <div class="col-3"><input id="exAmt" type="number" step="0.01" class="form-control form-control-sm" placeholder="Amount" aria-label="Amount"></div>
+          <div class="col-4"><select id="exCat" class="form-select form-select-sm" aria-label="Category"><option>Food</option><option>Travel</option><option>Study</option></select></div>
+          <div class="col-12 d-flex gap-2 align-items-center">
+            <button class="btn btn-sm btn-ink">Add expense</button>
+            <select id="exFilter" class="form-select form-select-sm w-auto" aria-label="Filter"><option value="">All</option><option>Food</option><option>Travel</option><option>Study</option></select>
+            <span id="exMsg" class="small text-danger" role="alert"></span>
+          </div>
+        </form>
+        <ul id="exList" class="result-list"></ul>
+        <p class="total">Total: <strong id="exTotal">0.00</strong></p>
+      </div>
+    </div>
+  </div>
+  <p class="how"><strong>How it works:</strong> Submitting the form runs a function that checks the input, pushes an object into the <code>expenses</code> array and calls <code>render()</code>. <code>render()</code> filters the array, builds one <code>&lt;li&gt;</code> for each item and uses <code>reduce</code> for the total. Every change is saved with <code>localStorage</code>, so the list is still here after you refresh the page.</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">&copy; 2026 Prashant Thapa. CET138 Full Stack Development, University of Sunderland.</div>
+</footer>
+
+<div class="modal fade" id="bsModal" tabindex="-1" aria-labelledby="bsModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="bsModalTitle">Bootstrap modal</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body">This pop-up is a Bootstrap component. It opens from a button using only data attributes.</div>
+  </div></div>
+</div>
+
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
